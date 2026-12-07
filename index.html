@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberNest in 5 Minutes</title>
+  <meta name="description" content="A five-minute narrated overview of CyberNest, an Android Mobile Device Management system: the dashboard, the backend and the employee phone app.">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand">CyberNest · Overview</p>
+      <h1>CyberNest in 5 Minutes</h1>
+      <p class="intro">One quick pass over every feature of CyberNest, an Android Mobile Device Management system: the web dashboard for each role, and the app on the employee's phone.</p>
+      <p class="meta">English narration · English captions · <span id="length">5:21</span> · 1080p</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="player-card">
+      <video id="player" controls preload="metadata" playsinline poster="video/CyberNest-in-5-Minutes.jpg">
+        <source src="video/CyberNest-in-5-Minutes.mp4" type="video/mp4">
+        <track kind="captions" label="English" srclang="en" src="video/CyberNest-in-5-Minutes.vtt" default>
+        <p>Your browser does not support this video. <a href="video/CyberNest-in-5-Minutes.mp4" download="CyberNest-in-5-Minutes.mp4">Download the MP4</a>.</p>
+      </video>
+      <div class="below">
+        <div class="actions">
+          <a class="btn" href="video/CyberNest-in-5-Minutes.mp4" download="CyberNest-in-5-Minutes.mp4">Download video</a>
+          <a class="btn ghost" href="video/CyberNest-in-5-Minutes-script.md" download="CyberNest-in-5-Minutes-script.md">Download script</a>
+          <a class="btn ghost" href="video/CyberNest-in-5-Minutes.srt" download="CyberNest-in-5-Minutes.srt">Captions (.srt)</a>
+        </div>
+        <p class="hint">Captions are on by default; switch them off with the player's captions control (⋮ → Captions).</p>
+      </div>
+    </div>
+
+    <section class="covers" aria-labelledby="covers-title">
+      <h2 id="covers-title">What the video covers</h2>
+      <ol class="topics">
+        <li>What CyberNest is: dashboard, backend, Android app, and the four roles</li>
+        <li>Super Admin: organizations, policy templates, critical security events</li>
+        <li>Organization Admin dashboard, departments and employees</li>
+        <li>Device enrollment with a QR code, devices and device details</li>
+        <li>Policies and assigning them, remote commands, applications</li>
+        <li>Device map and geofencing, compliance, alerts and audit logs</li>
+        <li>Notifications, live chat, AI assistant and reports</li>
+        <li>The Department Manager's department-only view</li>
+        <li>The employee app: status, lock screen, kiosk, Mobile Data Required</li>
+      </ol>
+    </section>
+
+    <section class="full" aria-labelledby="full-title">
+      <div>
+        <h2 id="full-title">Want every screen?</h2>
+        <p>The complete walkthrough has 23 narrated chapters, about three hours in total, going through CyberNest role by role.</p>
+      </div>
+      <a class="btn big" href="https://ramzankhan-dev.github.io/cybernest-walkthrough/">Watch the full walkthrough →</a>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>All data shown in the video is demo data for the fictional company Nexora Logistics.</p>
+  </footer>
+
+  <script>
+    // Captions on by default; the viewer can turn them off from the player's menu.
+    (function () {
+      var v = document.getElementById("player");
+      var t = v.querySelector("track");
+      function on() { if (v.textTracks[0] && v.textTracks[0].mode === "disabled" && !v.dataset.touched) v.textTracks[0].mode = "showing"; }
+      t.addEventListener("load", on);
+      on();
+      v.textTracks.addEventListener && v.textTracks.addEventListener("change", function () { v.dataset.touched = "1"; });
+    })();
+  </script>
+</body>
+</html>

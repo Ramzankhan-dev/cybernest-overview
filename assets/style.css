@@ -1,0 +1,63 @@
+/* CyberNest in 5 Minutes — dashboard palette, self-hosted fonts only. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/fraunces-latin.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/inter-latin.woff2) format("woff2"); }
+
+:root { --green: #24453E; --green-2: #2A5448; --cream: #FAF7F2; --peach: #F6D2C8; --ink: #1E2B28; --muted: #5E6B67; --line: #E6E0D6; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+a { color: var(--green-2); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+.site-header { background: linear-gradient(135deg, var(--green) 0%, var(--green-2) 100%); color: var(--cream); padding: 40px 0 36px; }
+.brand { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--peach); }
+.site-header h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.12; }
+.intro { margin: 12px 0 6px; max-width: 760px; color: rgba(250, 247, 242, 0.9); font-size: 17px; }
+.meta { margin: 0; font-size: 14px; color: rgba(250, 247, 242, 0.72); }
+
+main { padding-top: 28px; padding-bottom: 12px; }
+.player-card, .covers, .full {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(36, 69, 62, 0.06), 0 8px 24px rgba(36, 69, 62, 0.06);
+}
+.player-card { overflow: hidden; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--green); }
+.below { padding: 18px 22px 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block; font-size: 14px; font-weight: 600; text-decoration: none;
+  padding: 10px 16px; border-radius: 10px; border: 1px solid var(--green);
+  background: var(--green); color: var(--cream);
+}
+.btn:hover { background: var(--green-2); }
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.ghost:hover { background: var(--peach); }
+.btn:focus-visible { outline: 3px solid var(--peach); outline-offset: 2px; }
+.hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+.covers { margin-top: 22px; padding: 20px 24px 14px; }
+.covers h2, .full h2 { margin: 0 0 10px; font-size: 22px; }
+.topics { margin: 0; padding-left: 22px; columns: 2; column-gap: 36px; }
+.topics li { margin: 0 0 8px; break-inside: avoid; }
+.topics li::marker { color: var(--green-2); font-weight: 700; }
+
+.full { margin-top: 22px; padding: 22px 24px; display: flex; gap: 20px; align-items: center; justify-content: space-between; background: var(--peach); border-color: #EEC3B6; }
+.full p { margin: 0; max-width: 560px; }
+.btn.big { padding: 13px 20px; font-size: 15px; white-space: nowrap; }
+
+.site-footer { padding: 18px 24px 32px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .topics { columns: 1; }
+  .full { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 14px; }
+  .site-header { padding: 28px 0 24px; }
+  main { padding-top: 16px; }
+  .player-card, .covers, .full { border-radius: 12px; }
+  .below { padding: 14px 16px 16px; }
+  .btn.big { white-space: normal; }
+  .site-footer { padding: 14px 14px 28px; }
+}

@@ -1,0 +1,203 @@
+1
+00:00:04,800 --> 00:00:12,805
+CyberNest is an Android Mobile Device Management system. It lets an organization manage its company phones from one place.
+
+2
+00:00:12,805 --> 00:00:17,158
+It has three parts. The Dashboard is a React web app for administrators.
+
+3
+00:00:17,158 --> 00:00:26,483
+The Backend is a Node.js REST API with a PostgreSQL database, and it reaches the phones through Firebase Cloud Messaging.
+
+4
+00:00:26,483 --> 00:00:31,411
+The Agent is an Android app that runs on each company phone as its Device Owner.
+
+5
+00:00:32,111 --> 00:00:38,607
+Four roles use it. The Super Admin runs the whole platform. An Organization Admin runs one company.
+
+6
+00:00:38,607 --> 00:00:45,837
+A Department Manager sees a single department. And employees never use the dashboard: they only have the app on their phone.
+
+7
+00:00:46,537 --> 00:00:50,318
+The Super Admin creates organizations and can suspend them.
+
+8
+00:00:50,318 --> 00:00:57,706
+Policy Templates are bundles of apps: assigned to an organization, their apps become locked apps on all of its phones.
+
+9
+00:00:57,706 --> 00:01:04,833
+Critical Security Events gathers failed sign-ins, remote wipes and other serious events from every organization.
+
+10
+00:01:05,533 --> 00:01:12,046
+From here on we work as Ayesha, the Organization Admin of the demo company Nexora Logistics.
+
+11
+00:01:12,046 --> 00:01:19,605
+Her dashboard has ten summary cards, a fleet overview, security alerts, quick actions, charts, and the latest activity.
+
+12
+00:01:19,605 --> 00:01:23,530
+A phone counts as offline when it has not checked in for ninety seconds.
+
+13
+00:01:24,230 --> 00:01:31,535
+Departments group the organization's people and phones. Each one can have a default policy and one Department Manager.
+
+14
+00:01:31,535 --> 00:01:37,501
+On the Employees page, Ayesha adds people with a verified email address, gives each one a phone,
+
+15
+00:01:37,501 --> 00:01:42,236
+suspends accounts, and sets the password that employees use in the phone app.
+
+16
+00:01:42,936 --> 00:01:50,052
+Only company phones can be enrolled. Each one is first registered by its serial number as a pre-approved device.
+
+17
+00:01:50,052 --> 00:01:54,727
+Bulk Enroll then generates a QR code that is bound to that one phone.
+
+18
+00:01:54,727 --> 00:02:00,199
+The app on the phone scans it, the server checks that the hardware matches, and the phone is enrolled.
+
+19
+00:02:00,899 --> 00:02:06,094
+The Devices page shows each department's phones as cards, online or offline.
+
+20
+00:02:06,094 --> 00:02:15,374
+A phone's details have five tabs: General, Location, Apps, Policy and Commands, with buttons such as Lock, Ring, Enable Kiosk and Wipe.
+
+21
+00:02:16,074 --> 00:02:17,806
+A policy is a set of rules.
+
+22
+00:02:17,806 --> 00:02:24,789
+Eleven restrictions control features such as the camera, Bluetooth, USB file transfer and screenshots.
+
+23
+00:02:24,789 --> 00:02:27,953
+Mobile data, always on, keeps the phone reachable.
+
+24
+00:02:27,953 --> 00:02:36,365
+There is a password policy, a list of blocked apps, and kiosk mode, which pins the phone to one app, if needed only during working hours.
+
+25
+00:02:36,365 --> 00:02:43,274
+A policy is assigned to one phone or to a whole department. When a phone has several policies, the strictest setting wins.
+
+26
+00:02:43,974 --> 00:02:47,266
+The Command Center sends a command to many phones at once.
+
+27
+00:02:47,266 --> 00:02:52,443
+The server records each command and hands it to Firebase, which delivers it to the phone.
+
+28
+00:02:52,443 --> 00:02:56,429
+The tabs then show it as Pending, Completed, or Failed with the reason.
+
+29
+00:02:57,129 --> 00:03:00,225
+Applications is the organization's app catalogue.
+
+30
+00:03:00,225 --> 00:03:07,452
+Ayesha uploads company APK files, installs them on departments or single phones without the user doing anything,
+
+31
+00:03:07,452 --> 00:03:12,505
+and blocks an app across the whole organization, which hides it on every phone.
+
+32
+00:03:13,205 --> 00:03:19,421
+The Device Map shows the phones at their last reported position, green online and red offline.
+
+33
+00:03:19,421 --> 00:03:22,852
+Locate Device asks a phone for its position right now.
+
+34
+00:03:22,852 --> 00:03:29,753
+A geofence is a circle around a point: when the phone leaves it, the exit is logged and the admins are notified.
+
+35
+00:03:30,453 --> 00:03:35,382
+The Compliance page shows whether every phone is actually following its policies.
+
+36
+00:03:35,382 --> 00:03:43,346
+Alerts lists what needs attention now: offline or rooted phones, compliance problems, and serious events from the audit log.
+
+37
+00:03:43,346 --> 00:03:48,658
+Audit Logs is the full record of who did what, with CSV and PDF export.
+
+38
+00:03:49,358 --> 00:03:52,282
+The bell collects alerts and unread chat messages.
+
+39
+00:03:52,282 --> 00:04:00,118
+The Notification Center sends messages to the phones: to everyone, one department or one device, now or scheduled.
+
+40
+00:04:00,118 --> 00:04:08,524
+Live Chat connects the admin with her managers and with the Super Admin, and the AI Assistant answers questions about using CyberNest.
+
+41
+00:04:09,224 --> 00:04:19,720
+Reports offers ten ready-made reports, each one downloadable as PDF or Excel, and a Custom Report Builder for your own columns, filters and date range.
+
+42
+00:04:20,420 --> 00:04:27,329
+A Department Manager, like Sana for Field Operations, gets a shorter menu and sees only her own department:
+
+43
+00:04:27,329 --> 00:04:31,452
+its employees, phones, map, commands, compliance and reports.
+
+44
+00:04:31,452 --> 00:04:37,678
+Phones outside her department are refused, and her own phone is managed by the Organization Admin.
+
+45
+00:04:38,378 --> 00:04:46,641
+On the phone, the employee scans the QR code, completes the protection setup, and signs in with the Employee ID and password.
+
+46
+00:04:46,641 --> 00:04:54,057
+The Status tab shows the policy and the compliance state. A Lock command shows a full-screen page that only Unlock removes.
+
+47
+00:04:54,057 --> 00:04:56,388
+Kiosk mode pins the phone to one app.
+
+48
+00:04:56,388 --> 00:05:04,067
+And when mobile data is switched off without Wi-Fi, a Mobile Data Required screen stays until data or Wi-Fi is back.
+
+49
+00:05:04,767 --> 00:05:06,715
+That is CyberNest in five minutes.
+
+50
+00:05:06,715 --> 00:05:13,975
+The full walkthrough has twenty-three chapters that go through every screen, role by role, and the link is on the next card.
+
+51
+00:05:13,975 --> 00:05:15,108
+Thank you for watching.
